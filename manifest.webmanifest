@@ -1,0 +1,10 @@
+{
+  "name": "便利店结账日语点读卡",
+  "short_name": "结账日语卡",
+  "description": "日本便利店结账场景日语点读内容产品",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ec",
+  "theme_color": "#fff7ed",
+  "lang": "zh-CN"
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>便利店结账日语点读卡</title>
+  <meta name="description" content="面向日本便利店结账场景的日语点读卡。听懂店员问题，开口完成付款、加热、袋子和小票等高频对话。" />
+  <meta name="theme-color" content="#fff7ed" />
+  <meta property="og:title" content="便利店结账日语点读卡" />
+  <meta property="og:description" content="6页场景卡，24句高频表达，点击朗读，长按看解释。" />
+  <link rel="icon" href="favicon.svg?v=audio6" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest?v=audio6" />
+  <link rel="stylesheet" href="styles.css?v=audio6" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">日本生活场景日语 001</div>
+        <h1>便利店结账不慌卡</h1>
+      </div>
+      <button class="ghost" id="helpBtn" aria-label="查看使用说明">说明</button>
+    </header>
+
+    <main class="stage">
+      <section class="hero-card" id="pageCard">
+        <div class="page-head">
+          <div>
+            <span class="pill" id="sceneTag">场景</span>
+            <h2 id="pageTitle"></h2>
+          </div>
+          <div class="page-no"><span id="pageNow">1</span>/<span id="pageTotal">6</span></div>
+        </div>
+
+        <div class="illustration" id="illustration">
+          <div class="shop-bg">
+            <div class="sun"></div>
+            <div class="shelf shelf-1"></div>
+            <div class="shelf shelf-2"></div>
+            <div class="counter"></div>
+            <div class="clerk">店員</div>
+            <div class="learner">あなた</div>
+          </div>
+          <div class="hotspots" id="hotspots"></div>
+        </div>
+
+        <div class="translation" id="pageSummary"></div>
+      </section>
+
+      <section class="controls">
+        <button id="prevBtn" aria-label="上一页">上一页</button>
+        <button id="readPageBtn" class="primary">整页朗读</button>
+        <button id="nextBtn" aria-label="下一页">下一页</button>
+      </section>
+      <div class="audio-status" id="audioStatus">音频准备中</div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button id="menuBtn">目录</button>
+      <button id="progressBtn">进度</button>
+      <button id="lessonBtn">讲解</button>
+    </nav>
+  </div>
+
+  <div class="sheet hidden" id="explainSheet">
+    <div class="sheet-panel">
+      <button class="close" id="closeExplain">×</button>
+      <div class="sheet-title" id="explainJp"></div>
+      <div class="sheet-meaning" id="explainCn"></div>
+      <div class="sheet-block">
+        <b>怎么用</b>
+        <p id="explainUsage"></p>
+      </div>
+      <div class="sheet-block">
+        <b>你可以这样回答</b>
+        <p id="explainReply"></p>
+      </div>
+      <div class="sheet-actions">
+        <button id="readCurrent">听发音</button>
+        <button id="favoriteCurrent">收藏</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet hidden" id="menuSheet">
+    <div class="sheet-panel">
+      <button class="close" id="closeMenu">×</button>
+      <h3>目录</h3>
+      <div id="menuList" class="menu-list"></div>
+    </div>
+  </div>
+
+  <div class="sheet hidden" id="lessonSheet">
+    <div class="sheet-panel">
+      <button class="close" id="closeLesson">×</button>
+      <h3>30秒讲解</h3>
+      <div class="lesson-card">
+        <div class="lesson-kicker">核心策略</div>
+        <p id="lessonText"></p>
+      </div>
+      <div class="sheet-actions">
+        <button id="readLesson">听讲解</button>
+        <button id="readScenario">听本页对话</button>
+      </div>
+      <p class="muted">从“袋子、加热、付款、小票”四个关键词开始听，结账时先抓词，再用短句回答。</p>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="auto" playsinline webkit-playsinline></audio>
+  <script src="data.js?v=audio6"></script>
+  <script src="app.js?v=audio6"></script>
+</body>
+</html>
